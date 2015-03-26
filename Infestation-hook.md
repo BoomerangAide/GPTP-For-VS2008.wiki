@@ -210,13 +210,12 @@ See 5.07.A little spoiler on the next patch: this really use `units_dat::Constru
 
 #### 5.15. What is `if ( (*(u8*)(0x00664080 + 4 * unitId)) != 1 )` in `reEnableUnit()` ?
 
-The comment will be updated in the next version.  
-It's actually using `units_dat::BaseProperty[unitId]` BUT this comparison in particular, using a single byte of a 4 bytes values and using an "equal" comparison with a normal number, could not be written to be more readable.
-In case you wonder, the comparison with that 01 byte require `UnitProperty::MorphFromOtherUnit` to be set, and MediumOverlay, LargeOverlay, AutoAttackAndMove, Attack, Invincible, Mechanical and ProducesUnits to not be bet.Indeed too much to write in details.
+After some checks, i would assume it's `if ( !(units_dat::BaseProperty[unitId] & UnitProperty::MorphFromOtherUnit) )` but I'm not sure. From the comment in units_dat definition, it's possible that this flag holding area store several grouped flags, which would explain why it's accessed as a byte.  
+Since it doesn't affect the CC infestation to have it true or false, I can't be sure I implemented it properly.So for now putting it in scbw is out of question.
 
 #### 5.16. What is `unknownInfestationLastCommands()` doing ?
 
-It will be fixed in the next patch: an existing function do exactly the same and thus will replace that line: `scbw::refreshConsole();`
+It will be fixed in the next patch, an existing function do exactly the same and thus will replace that line: `scbw::refreshConsole();`
 
 #### 5.17. When I infest a moving target, the infesting unit reappear far from the target
 at the end, didn't you miss something ? 
