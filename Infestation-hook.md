@@ -59,7 +59,7 @@ If you keep it, you may want to check Iscript.bin to make sure the unit can do t
 2.2g. **`infestationOverlayId`** **MUST** be changed.  
 Either use `ImageId::InfestedCommandCenterOverlay` for the default infestation overlay, or the ID of another image, but the original code is only there to show how the default function work, and would be compatible only with Terran CC.
 
-2.2h. **`reEnableUnit()`** and **`unknownInfestationLastCommands()`** should probably be left as is.
+2.2h. **`reEnableUnit()`** and **`unknownInfestationLastCommands()`** (renamed `scbw::refreshConsole()` in a future version) should probably be left as is.
 
 2.2i. **`orderReturnToIdle()`** should be safe and used for default behavior.
 
@@ -173,16 +173,19 @@ I thought people trying to understand the inner workings of Starcraft would be i
 in how the real code handle this.It seems there's an array in memory made to contain 
 a list of infested id corresponding to a subset of units, but only the command center got
 a real value, other have `UnitId::None`.
+A later release will use a units_dat entry here.
 
-#### 5.08. What `incrementDeathScores()` is doing ?
+#### 5.08. What the "increment Scores" functions are doing ?
 
-I don't really know. It's not the kills count of an unit, it's not the targets razed/destroyed since it's dealt with by the following functions.  
-Maybe it's about the number of points or used by the AI?
+I don't really know.
+After some checks, the one responsible for +1 razed/destroyed building is `incrementDeathScores()`.  
+The first tests ran on `incrementUnitScores()` don't show a difference when they are commented out or the value would be made to be different from 1 and -1.Need more research.
 
 #### 5.09. What happen if a value different from 1 and -1 is used with `incrementUnitScores()` ?
 
-It just won't work. I didn't take too much freedom from the assembly code since I wasn't sure how this worked at the time (and I failed once at trying to support custom values).  
-Maybe it would not be that hard to improve them, maybe enough to get them in scbw.
+It just won't work (the function do nothing for different values).  
+I didn't take too much freedom from the assembly code since I wasn't sure how this worked at the time (and I failed once at trying to support custom values).  
+As stated in 5.08, I'm not sure what they do, so for now, the idea of support for different values is dropped.
 
 #### 5.10. What does the functions `readUnitsArray_Sub49EFA0()` and `initializeEmptyUnitsLinkedListRef_Sub49E4E0()` really do ?
 
@@ -190,7 +193,7 @@ Probably moving things around in the linked lists because of the change of owner
 
 #### 5.11. Why don't you use `OrderId::Nothing2` for `setSecondaryOrder()` ?
 
-Because I didn't think of doing it before releasing the file.Will fix that later.
+Because I didn't think of doing it before releasing the file.Will fix that on the next patch.
 
 #### 5.12. Who is refunded by `refundAllQueueSlots()` ? The original owner or the one doing the infestation ?
 
@@ -203,24 +206,17 @@ It still feels wrong to me every time I see it, but that's what allowed to repro
 
 #### 5.14. Why not setting `infestationOverlayId` directly to `ImageId::InfestedCommandCenterOverlay` ?
 
-See 5.07.
+See 5.07.A little spoiler on the next patch: this really use `units_dat::ConstructionGraphic[UnitId::infested_command_center]`.
 
 #### 5.15. What is `if ( (*(u8*)(0x00664080 + 4 * unitId)) != 1 )` in `reEnableUnit()` ?
 
-I would like to know too.It seems that the pointer is going in an array similar to the ones you access
-through `unitsDat::Something[UnitId]`.  
-While researching it, I even found a corresponding `DatLoad` structure.It seems some properties of
-unit types are still not made available through GPTP.  
-This value is particular, I think it's a flag value, because it's using the first byte of a 4 bytes entry, something that usually happen only with flags. The fact that the others bytes are filled, and that
-those values should be constants (related to unit types, not units themselves), go that way, but
-I may be wrong.
+The comment will be updated in the next version.  
+It's actually using `units_dat::BaseProperty[unitId]` BUT this comparison in particular, using a single byte of a 4 bytes values and using an "equal" comparison with a normal number, could not be written to be more readable.
+In case you wonder, the comparison with that 01 byte require `UnitProperty::MorphFromOtherUnit` to be set, and MediumOverlay, LargeOverlay, AutoAttackAndMove, Attack, Invincible, Mechanical and ProducesUnits to not be bet.Indeed too much to write in details.
 
 #### 5.16. What is `unknownInfestationLastCommands()` doing ?
 
-That's obvious from the name, I have no idea.  
-It uses raw addresses, not + or - or other shifts, it's like it's writing in random parts of memory.  
-In the worst case, this could be something specific to the command center infestation that, unlike the id or the overlay, was decided to be constant without allowing others things to be target of the logic.  
-But as long as no bugs or crashes happen, it means it's either harmless or necessary to keep that for anything close enough to the ordinary infestation process.
+It will be fixed in the next patch: an existing function do exactly the same and thus will replace that line: `scbw::refreshConsole();`
 
 #### 5.17. When I infest a moving target, the infesting unit reappear far from the target
 at the end, didn't you miss something ? 
