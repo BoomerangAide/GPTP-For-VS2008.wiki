@@ -16,3 +16,13 @@ But I failed, too many things I couldn't understand in the assembly code.
 1. I wonder how I could make a unit "jump" or "rush" at a limited range, ignoring elevation or others details.Must finish current features first.
 
 1. For the record, I'm working on some protection that make an unit almost invincible, leaving behind a cloud of smoke (from hallucination). The final version would use random values better for it to not be too much overpowered.
+
+1. Something I studied recently is "how an unit hide" (in the case of a queen in infestation, but maybe it's the same for others like workers in refineries, or units in transports).I found some weird unexplained offsets while doing so:  
+0068AC98 : was tested to check if it was NULL, and if it wasn't, [0068AC98+26] would be compared with the current unit.  
+If the unit is indeed there, it would be removed (short version of the story), and there would be a call to 00418700 HideDialog. Might be related to GUI ?  
+  
+    By the way, the little play the method do SETB, AND and XOR with unit->pathingFlags with some relation to unit->sprite->elevationLevel compared to 12, make me want to not have to touch this stuff.  
+  
+    Finally, another weird memory pointer is 00628428. Related to a section that put the unit in the array starting by firstHiddenUnit. The unit is likely to get stored at this offset (might still not be the only place).  
+  
+    Understanding this stuff would make me more confident in how the infestation things are working (especially the parts making the infesting unit disappear and reappear of course)
