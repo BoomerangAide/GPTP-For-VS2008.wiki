@@ -1,4 +1,4 @@
-[Infestation Guide: Top of page](https://github.com/BoomerangAide/GPTP-For-VS2008/wiki/Infestation-hook#infestation-guide)  
+[**Infestation Guide**](https://github.com/BoomerangAide/GPTP-For-VS2008/wiki/Infestation-hook#infestation-guide)  
 [1. How to add an unit able to infest](https://github.com/BoomerangAide/GPTP-For-VS2008/wiki/Infestation-hook#1-how-to-add-an-unit-able-to-infest)  
 [2. How to add an infestable unit](https://github.com/BoomerangAide/GPTP-For-VS2008/wiki/Infestation-hook#2-how-to-add-an-infestable-unit)  
 [3. How to add a different kind of infestation for Queen / Matriarch](https://github.com/BoomerangAide/GPTP-For-VS2008/wiki/Infestation-hook#3-how-to-add-a-different-kind-of-infestation-for-queen--matriarch)  
