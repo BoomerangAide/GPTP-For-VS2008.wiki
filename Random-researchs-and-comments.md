@@ -18,7 +18,7 @@ Not what I'm working on right now, but if I succeed, this may be the next thing,
 1. I wonder how I could make a unit "jump" or "rush" at a limited range, ignoring elevation or others details.  
 I more or less dropped that from the ideas for my minimod, so it's now quite low priority, but I still think about it.
 
-1. For the record, I'm working on some protection that make an unit almost invincible, leaving behind a cloud of smoke (from hallucination). The final version would use random values better for it to not be too much overpowered.I'm talking about it because I would try to put as much as possible in separate source files, so it could be used as a bonus by anybody.
+1. For the record, I've started working on some protection that make an unit almost invincible, leaving behind a cloud of smoke (from hallucination). The final version would use random values better for it to not be too much overpowered.I'm talking about it because I would try to put as much as possible in separate source files, so it could be used as a bonus by anybody.
 
 1. Something I studied recently is "how an unit hide" (in the case of a queen in infestation, but maybe it's the same for others like workers in refineries, or units in transports, or even units that died). Some reports on that:  
 
@@ -48,3 +48,5 @@ After finding out that, understanding that portraits, stats and others stuffs sh
     More stuff about elevationLevel, SETB and pathing, and a Func_Sub_49DE50_AirTrainingProc (50 instead of 90).
 
     Another mystery pointer 0x0059CC9C.So it seems the hide and show functions don't use each other pointers, and each has its own.
+
+1. I'm currently researching internals updateButtonSet and nearby functions. That's because buttonsets are limited to approximatively the UnitId. I wish it would be possible, for a specific unit, to not use the normal behavior and use a custom buttonset. But the way to do this still escape from me, behind sub functions, complex stack use and headache inducing assembly.
