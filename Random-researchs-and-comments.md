@@ -2,6 +2,9 @@ Hi,
 
 Here I will comment on some search I researched or am researching or others comments.
 
+0. **(Should be always latest/most updated comment)** Okay, after illness, then summer heat seriously decreasing my ability to work, I'm thinking of concentrating more on new hooks than trying to optimize things or create complex wiki articles (since I have less motivation and ability to do those).   
+I don't know when I will restart working, and on what, but I will get to it eventually.
+
 1. I tried to research CreateUnitWithProperties because I wanted to create hallucinated versions of one unit, and be sure that the game considered the unit as hallucinated from the start (to not hit limitations or cause bugs because of half setting an unit as hallucination after its creation).  
 But I failed, too many things I couldn't understand in the assembly code.
 
