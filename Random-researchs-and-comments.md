@@ -2,26 +2,32 @@ Hi,
 
 Here I will comment on some search I researched or am researching or others comments.
 
-0. **(Should be always latest/most updated comment)** Okay, after illness, then summer heat seriously decreasing my ability to work, I'm thinking of concentrating more on new hooks than trying to optimize things or create complex wiki articles (since I have less motivation and ability to do those).   
-I don't know when I will restart working, and on what, but I will get to it eventually.
+0. **(Should be always latest/most updated comment)** Damn it was impossible to pull Update-2 for some reason, so it's now the main branch, and Update-3 will be the future edited branch.    
+Maybe I will keep doing that, killing old branches and creating new ones, if I still meet those issues.
 
 1. I tried to research CreateUnitWithProperties because I wanted to create hallucinated versions of one unit, and be sure that the game considered the unit as hallucinated from the start (to not hit limitations or cause bugs because of half setting an unit as hallucination after its creation).  
 But I failed, too many things I couldn't understand in the assembly code.
+Up: Not planning on going back on that at all for now, even if my understanding increased.    
 
-1. I research how to cleanly stop an unit from moving when it's being infested (even if it's normal behavior, I don't like my infesting unit reappearing away from a moving target, and infested units being able to keep moving like nothing happened). I've seen a function messing with order coordinates without touching orders, and one seemingly making an unit slow down or stop depending on acceleration things. Something can definitely be done.
+1. I researched how to cleanly stop an unit from moving when it's being infested (even if it's normal behavior, I don't like my infesting unit reappearing away from a moving target, and infested units being able to keep moving like nothing happened). I've seen a function messing with order coordinates without touching orders, and one seemingly making an unit slow down or stop depending on acceleration things. Something can definitely be done.
+Up: Also giving up for now.Should be easier if I ever go back to it.
 
 1. It seems Protoss unpowered buildings can't be infested. Being unpowered prevent them to run an order, even if it's an order against their will like Infestation.First attempts to play with unit->status failed to fix it. I wonder if it's possible to go against a constant flag saying that the unit require external power supply, and if yes, where to look to find the way to do it.
+Up: I think I know where to look in the future, but not planning on researching more about this for now.
 
 1. I'm trying to set an effect on an unit, affected by a ON/OFF condition. I'm using cloaking as the current condition, but the unit really become cloaked (unwanted behavior), and the cloaking is affected by Arbiters. I will have to find another way.  
-But since I'm busy studying lots of functions and effect, this was put on hold.
+But since I'm busy studying lots of functions and effect, this is put on hold.
 
 1. I wonder how the load/unload units logic work and if it could be hacked into being used differently.  
 Not what I'm working on right now, but if I succeed, this may be the next thing, so I can go back to my mini-mod and use properly what I researched until I get new ideas bring me to research others things. 
+Up: almost completely forgot about this stuff.Definitely not on my immediate to-do list anymore.
 
 1. I wonder how I could make a unit "jump" or "rush" at a limited range, ignoring elevation or others details.  
 I more or less dropped that from the ideas for my minimod, so it's now quite low priority, but I still think about it.
+Up: Not researching it, though the thought haunt me once in a while.    
 
 1. For the record, I've started working on some protection that make an unit almost invincible, leaving behind a cloud of smoke (from hallucination). The final version would use random values better for it to not be too much overpowered.I'm talking about it because I would try to put as much as possible in separate source files, so it could be used as a bonus by anybody.
+Up: Given up for now.Besides, I doubt how compatible this would be in multiplayer.
 
 1. Something I studied recently is "how an unit hide" (in the case of a queen in infestation, but maybe it's the same for others like workers in refineries, or units in transports, or even units that died). Some reports on that:  
 
@@ -37,6 +43,8 @@ After finding out that, understanding that portraits, stats and others stuffs sh
     Finally, another weird memory pointer is 00628428. Related to a section that put the unit in the array starting by firstHiddenUnit. It seems the hidden unit get stored there when it's the only or 2nd element of firstHiddenUnit array.
   
     Understanding this stuff would make me more confident in how the infestation things are working (especially the parts making the infesting unit disappear and reappear of course)
+  
+   Up: that is so old. But at least it made me add "research hide/reappear" on my list.But low priority (so it's not in the changelog).
 
 1. And then, there's the function that make the unit reappear, here are my comments:  
 
@@ -52,4 +60,4 @@ After finding out that, understanding that portraits, stats and others stuffs sh
 
     Another mystery pointer 0x0059CC9C.So it seems the hide and show functions don't use each other pointers, and each has its own.
 
-1. I'm currently researching internals updateButtonSet and nearby functions. That's because buttonsets are limited to approximatively the UnitId. I wish it would be possible, for a specific unit, to not use the normal behavior and use a custom buttonset. But the way to do this still escape from me, behind sub functions, complex stack use and headache inducing assembly.
+    Up: I could probably figure more things now, but it's low priority.
