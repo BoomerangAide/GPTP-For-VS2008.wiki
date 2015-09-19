@@ -2,10 +2,7 @@
 
 This guide will explain how to do many things involving the hooks of infestation.cpp.   
 Things will be explained in order, from the closest to normal behavior to the farthest.   
-If you see that things seems to work differently for you, you can report.   
-I haven't tested everything thoroughly (though I pushed it far in some cases),  
-some things are still experimental, and some are not optimized (because it's hard to  
-choose between "easy to use" and "easy to fix when/if broken").
+If you see that things seems to work differently for you, you can report.  
 
 Note: when I speak about functions, I don't put the arguments list.Take that into account  
 if you use the search function in Visual Studio.
@@ -192,7 +189,8 @@ Since the corresponding helper is customized specifically for Infestation, I won
 
 Probably moving things around in the linked lists because of the change of owner and maybe other things.Even the name are based on names of functions above in memory, but that may not be that much related.
 I'm currently studying readUnitsArray_Sub49EFA0().It seems to be involved in the owner change process (as I saw it in other functions changing ownership of an unit), but some calls to "Sub" functions make the full use of it still unknown to me.  
-initializeEmptyUnitsLinkedListRef() will be studied later, but I only met it in infestation context for now.
+initializeEmptyUnitsLinkedListRef() will be studied later, but I only met it in infestation context for now.    
+Update: might be related to firstPlayerUnit like arrays (since the unit is indeed moved around between those)
 
 #### 5.11. Are you sure about using `OrderId::Nothing2` for `setSecondaryOrder()` ?
 
@@ -217,7 +215,6 @@ In the current version, I show the way Starcraft do thing by using `units_dat::C
 #### 5.15. Are you sure of what `changeUnitButtonSet_Sub_4E5D60()` do ?
 
 Yes. It took some efforts, and I removed the attempt to convert the code within the infestation files, but before I could check how it work.
-Pay attention to the fact that it use an unitId, so it cannot use a custom button set from Firegraft unless you've assigned it to one of the (locked in quantity) units, or the one of the few ids going beyond 228 that can be assigned (replay menu and others).
 
 #### 5.16. When I infest a moving target, the infesting unit reappear far from the target
 at the end, didn't you miss something ? 
@@ -236,12 +233,13 @@ Without more knowledge and control over the hiding/reappearing tricks, there isn
 
 #### 5.18. Do you think you could have badly screwed up somewhere ?
 
-I'm bad with wrappers.  
-Maybe there's a risk with getting EAX as return value after POPAD.  
-Maybe RETN is unnecessary, or could even bring trouble.
-And some helpers have the risk I messed the wrappers or forgot to init values (especially stack values), though the issue would likely appear because of the code of functions called by the helpers, since the helpers themselves were checked and I don't think I missed something serious.
+I'm still not 100% confident with wrappers, though I've made progress...make me think to review my oldest code one day, else this progress may be useless.
 
 #### 5.19. Why is this wiki page so ugly ?
 
 I make the original in Wordpad, but then when coming here, I lost colors, alternate fonts, and tab support.  
-Now I'm doing what I can, but that's not much.
+Now I'm doing what I can, but that's not much.    
+    
+#### 5.20. Did something change here?
+
+I tried to edit some stuff, but I'm really not good at this wiki thing.Maybe the time I write this is the last I try.
