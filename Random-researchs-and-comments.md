@@ -2,8 +2,9 @@ Hi,
 
 Here I will comment on some search I researched or am researching or others comments.
 
-0. **(Should be always latest/most updated comment)** Damn it was impossible to pull Update-2 for some reason, so it's now the main branch, and Update-3 will be the future edited branch.    
-Maybe I will keep doing that, killing old branches and creating new ones, if I still meet those issues.
+0. **(Should be always latest/most updated comment)** Recently, I tried to bugfix the ai folder content, but it was harder than I thought, and annoying, especially since bugtesting it is probably impossible (beside the possibility of a spectacular complete crash).  
+So right now, I'm working on orders again, following an idea about "basic orders".  
+I've concentrated on attack orders (move orders aren't referenced well enough). While modifying those orders is not necessarily the most useful way to make use of it, it's a good learning experience on how SC deal with stuff, especially I'm starting to see how it use separately unit->mainOrderId and the queue of Orders.
 
 1. I tried to research CreateUnitWithProperties because I wanted to create hallucinated versions of one unit, and be sure that the game considered the unit as hallucinated from the start (to not hit limitations or cause bugs because of half setting an unit as hallucination after its creation).  
 But I failed, too many things I couldn't understand in the assembly code.
@@ -61,3 +62,6 @@ After finding out that, understanding that portraits, stats and others stuffs sh
     Another mystery pointer 0x0059CC9C.So it seems the hide and show functions don't use each other pointers, and each has its own.
 
     Up: I could probably figure more things now, but it's low priority.
+
+1. It was impossible to pull Update-2 for some reason, so it became the main branch, and Update-3 became the future edited branch.    
+Maybe I will keep doing that, killing old branches and creating new ones, if I still meet those issues.
