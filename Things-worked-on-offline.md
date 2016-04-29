@@ -2,6 +2,9 @@ Hello,
 
 What I'm working on currently has taken a lot of times, and I haven't tested it ingame a single time, so even when I'm done with the code, I may have some time on debugging, so to show I'm not dead, I thought I would write here what I've been doing:
 
+-Fixing **attack_orders** and **stopholdpos_orders** hooks : I think I got the first fixed.Will thoroughly check the 2nd (probably buggy too, some bugs were related to bad helper copy-pasted from one to another).
+Once this is fixed, back on testing the new stuff, and only then will the update be possible
+
 -Work on wpnspellhit files: those files deal with code about when a bullet from a spell or a weapon hit the target point or unit.Note that even weapons that "appear on target" may still use a bullet, and bullets tie together the target and the attacker, so it could open interesting possibilities.
 This will cause the currently separate Consume hook to disappear (since it will be one among others).
 
