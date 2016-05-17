@@ -7,7 +7,7 @@ Those changes may be incomplete, altered or given up by the time an update happe
 
 -moved isTargetWithinRange into CUnit
 
--Checking if some functions could be made more user-friendly (renaming the jump_to variables, adding or changing comments, or doing others changes)
+-Checking if some functions could be made more user-friendly (renaming the jump_to variables, adding or changing comments, or doing others changes)    
 	-changes on 006BEEXX functions (if I can find a proper name now that I understand better what those are)
 
 -Thinking about when I move from Update-3 to Update-4
