@@ -8,10 +8,10 @@ Those changes may be incomplete, altered or given up by the time an update happe
 -moved isTargetWithinRange into CUnit
 
 -Checking if some functions could be made more user-friendly (renaming the jump_to variables, adding or changing comments, or doing others changes)    
-    -changes on 006BEEXX  variables (better naming for those temporary units lists management variables)
+*    -changes on 006BEEXX  variables (better naming for those temporary units lists management variables)
 
 -modifying some injectors to make them safer and/or easier to read or manipulate
-    -attempt to replace CALLPATCH by JMPPATCH in unit_destructor_special led me to try to recreate the function from scratch to make sure nothing is missing or buggy before touching the subject
+*    -attempt to replace CALLPATCH by JMPPATCH in unit_destructor_special led me to try to recreate the function from scratch to make sure nothing is missing or buggy before touching the subject
 
 -Thinking about when I move from Update-3 to Update-4
 
