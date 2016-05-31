@@ -16,3 +16,5 @@ Those changes may be incomplete, altered or given up by the time an update happe
 -Thinking about when I move from Update-3 to Update-4
 
 -Thinking about changing my interaction with the changelog in Update-4 (current thinking: making a temporary entry every time I do several changes online, and referencing the changelog entry in the "file edition log" of github)
+
+-getting over illness ( damn it, this delayed me by 2~3 weeks of not advancing on anything >_< )
