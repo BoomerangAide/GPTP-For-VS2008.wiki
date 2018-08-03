@@ -2,8 +2,6 @@ Hi,
 
 Here I will comment on some search I researched or am researching or others comments.
 
-** Update 3.999 is not fully uploaded **
-
 0. **(Should be always latest/most updated comment)** Recently, I tried to bugfix the ai folder content, but it was harder than I thought, and annoying, especially since bugtesting it is probably impossible (beside the possibility of a spectacular complete crash).  
 So right now, I'm working on orders again, following an idea about "basic orders".  
 I've concentrated on attack orders (move orders aren't referenced well enough). While modifying those orders is not necessarily the most useful way to make use of it, it's a good learning experience on how SC deal with stuff, especially I'm starting to see how it use separately unit->mainOrderId and the queue of Orders.
