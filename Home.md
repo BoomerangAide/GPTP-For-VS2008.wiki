@@ -1,3 +1,11 @@
+# EDIT:
+
+This project is over, the new one is at https://github.com/BoomerangAide/GPTP
+I'm keeping this around though.Besides the code, I don't know what else should
+be moved forward.
+
+# Beginning of old archived content:
+
 Welcome to the GPTP-For-VS2008 wiki!
 
 Here I may add things in the future, especially if I make more significant changes compared to the original version.
